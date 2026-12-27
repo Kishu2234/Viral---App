@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Roast & Certificate</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #18181b; color: #fff; text-align: center; padding: 20px; }
+    .box { max-width: 480px; margin: auto; background: #27272a; padding: 25px; border-radius: 15px; border: 1px solid #ec4899; }
+    input, button { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: none; font-size: 16px; box-sizing: border-box; }
+    input { background: #3f3f46; color: white; }
+    button { background: #ec4899; color: white; font-weight: bold; cursor: pointer; }
+    canvas { max-width: 100%; margin-top: 20px; border-radius: 10px; display: none; border: 2px solid #facc15; }
+    .dl-btn { background: #22c55e; display: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>🎓 College Survival & Roast Meter</h2>
+    <input type="text" id="studentName" placeholder="Apna Naam Likhein">
+    <input type="number" id="attendance" placeholder="Attendance % (e.g. 55)" min="0" max="100">
+    <button onclick="makeCertificate()">Generate My Roast & Certificate</button>
+
+    <canvas id="certCanvas" width="600" height="380"></canvas>
+    <button id="dlBtn" class="dl-btn" onclick="downloadCert()">⬇️ Download Certificate Image</button>
+    <a href="index.html" style="color:#a1a1aa; display:block; margin-top:15px;">← Back to Home</a>
+  </div>
+
+  <script>
+    function makeCertificate() {
+      const name = document.getElementById('studentName').value.trim() || "Legend Student";
+      const att = parseInt(document.getElementById('attendance').value);
+      if (isNaN(att)) { alert("Sahi attendance % daalein!"); return; }
+
+      let title = "", roast = "";
+      if (att < 50) {
+        title = "CERTIFIED GHOST OF COLLEGE";
+        roast = "Teachers ko lagta hai tumhara admission cancel ho gaya hai!";
+      } else if (att < 75) {
+        title = "PROXY KING / QUEEN";
+        roast = "75% ke border par latke hue asli khatron ke khiladi!";
+      } else {
+        title = "TEACHER KA FAVORITE";
+        roast = "Bhai thoda bunk bhi maar le, college wale medal nahi denge!";
+      }
+
+      const canvas = document.getElementById('certCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // Background & Border
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, 600, 380);
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(15, 15, 570, 350);
+
+      // Text
+      ctx.fillStyle = "#facc15";
+      ctx.font = "bold 24px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("OFFICIAL COLLEGE ROAST CERTIFICATE", 300, 70);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "bold 32px sans-serif";
+      ctx.fillText(name.toUpperCase(), 300, 130);
+
+      ctx.fillStyle = "#ec4899";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText(`Award: ${title}`, 300, 180);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "18px sans-serif";
+      ctx.fillText(`Attendance: ${att}%`, 300, 220);
+      ctx.fillText(`"${roast}"`, 300, 265);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "14px sans-serif";
+      ctx.fillText("Created by @savant.xzz | Share on Insta Story!", 300, 335);
+
+      canvas.style.display = "block";
+      document.getElementById('dlBtn').style.display = "block";
+    }
+
+    function downloadCert() {
+      const link = document.createElement('a');
+      link.download = 'College_Roast_Certificate.png';
+      link.href = document.getElementById('certCanvas').toDataURL();
+      link.click();
+    }
+  </script>
+</body>
+</html>
